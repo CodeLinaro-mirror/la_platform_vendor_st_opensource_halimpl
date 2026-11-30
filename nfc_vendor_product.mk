@@ -3,6 +3,10 @@ ifeq ($(call is-board-platform-in-list, canoe chora malabar shikra),true)
 TARGET_USES_STM_NFC := true
 endif
 
+ifneq ($(filter shikra_tiny_32go,$(TARGET_BOARD_PLATFORM)$(TARGET_BOARD_SUFFIX)),)
+TARGET_USES_STM_NFC := false
+endif
+
 STM_VENDOR_NFC := android.hardware.nfc-service-st
 STM_VENDOR_NFC += nfc_nci.st21nfc.st
 
